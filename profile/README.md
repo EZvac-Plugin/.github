@@ -4,15 +4,13 @@
 source, for Paper and Purpur servers on Minecraft 26.1 to 26.3 (and still
 1.21.x until BETA 2.x).
 
-> **Now in BETA:** [BETA 1.0 Pilot 10](https://github.com/EZvac-Plugin/EZvac/releases/tag/BETA-1.0-P10)
-> welcomes new servers: a first-start setup, and a guided tutorial that
-> builds your first system in a world of its own.
-> [Pilot 9](https://github.com/EZvac-Plugin/EZvac/releases/tag/BETA-1.0-P9)
-> made EZvac much lighter, and
-> [Pilot 8](https://github.com/EZvac-Plugin/EZvac/releases/tag/BETA-1.0-P8)
-> keeps houses running while nobody is near, so a web or phone dashboard can
-> control a home from anywhere. Pilots are test builds ahead of the full
-> BETA 1.0.
+> **[BETA 1.0](https://github.com/EZvac-Plugin/EZvac/releases/tag/BETA-1.0) is
+> out,** the first stable BETA: everything from ten pilots, tested together
+> and hardened. Weather stations, refrigeration, screens with buttons, houses
+> that keep running while nobody is near, a first-start setup and a guided
+> tutorial. Coming from ALPHA 3.2? Swap the jar; the
+> [changelog](https://github.com/EZvac-Plugin/EZvac/blob/main/CHANGELOG.md#beta-10)
+> says what changes.
 
 ## EZvac
 
@@ -51,7 +49,7 @@ system you're linking as EZvac sees it, down to where its room leaks.
 <p align="center">
   <a href="https://bstats.org/plugin/bukkit/EZvac/35377"><img src="https://bstats.org/signatures/bukkit/EZvac.svg" alt="Servers and players running EZvac, on bStats" width="640"></a>
   <br>
-  <sub>Servers and players running EZvac, from anonymous <a href="https://bstats.org/plugin/bukkit/EZvac/35377">bStats</a> statistics (Pilot 9 and newer; servers can opt out in quick settings).</sub>
+  <sub>Servers and players running EZvac, from anonymous <a href="https://bstats.org/plugin/bukkit/EZvac/35377">bStats</a> statistics (BETA 1.0 and newer; servers can opt out in quick settings).</sub>
 </p>
 
 ## Official addons
@@ -65,7 +63,7 @@ has an update.
 | --- | --- | --- |
 | [**EZclimates**](https://github.com/EZvac-Plugin/EZclimates) | Seasons you can see and feel: rain and snow where EZvac's air says, leaves that turn through the year, snow that settles and melts, frozen lakes, crops that grow by the air (a heated greenhouse grows through winter), flowers and leaf litter by the season, planned weather with snowstorms, heat waves and cold snaps, body temperature: rain soaks you, fires warm you, food helps and the cold makes you hungry; and food that spoils, kept longer in EZvac's fridges and freezers. [Download 0.3.2](https://github.com/EZvac-Plugin/EZclimates/releases/tag/0.3.2) | EZvac [BETA 1.0 Pilot 4](https://github.com/EZvac-Plugin/EZvac/releases/tag/BETA-1.0-P4) or newer, Minecraft 26.1 or newer, and [packetevents](https://github.com/retrooper/packetevents) |
 | [**EZdebug+**](https://github.com/EZvac-Plugin/EZdebugPlus) | Adds to EZvac's built-in EZdebug: a Debug Potion that shows every system at once, seen only by whoever drank it. Signs light up in coloured frames, equipment glows through walls, working vents puff colour, every room's edge is dotted in and its leaks glow red, weather stations' areas are outlined, and dotted lines join devices to what they're linked to. [Download 0.4.0](https://github.com/EZvac-Plugin/EZdebugPlus/releases/tag/0.4.0) | EZvac ALPHA 2.2 or newer (BETA 1.0 Pilot 5 for rooms and leaks) |
-| [**MapPeek**](https://github.com/EZvac-Plugin/MapPeek) | EZvac on your web map, on squaremap or BlueMap: weather stations with their coverage, wind arrows and forecasts; the wind and air quality across the explored map, the time and season, and optionally the wind in motion. A `/mappeek` menu sets it up. [Download 0.3.0](https://github.com/EZvac-Plugin/MapPeek/releases/tag/0.3.0) | EZvac [BETA 1.0 Pilot 3](https://github.com/EZvac-Plugin/EZvac/releases/tag/BETA-1.0-P3) or newer, and [squaremap](https://modrinth.com/plugin/squaremap) or [BlueMap](https://modrinth.com/plugin/bluemap) |
+| [**MapPeek**](https://github.com/EZvac-Plugin/MapPeek) | EZvac on your web map, on squaremap or BlueMap: weather stations with their coverage, wind arrows and forecasts; the wind and air quality across the explored map, the time and season, and optionally the wind in motion. A `/mappeek` menu sets it up. [Download 0.3.1](https://github.com/EZvac-Plugin/MapPeek/releases/tag/0.3.1) | EZvac [BETA 1.0 Pilot 3](https://github.com/EZvac-Plugin/EZvac/releases/tag/BETA-1.0-P3) or newer, and [squaremap](https://modrinth.com/plugin/squaremap) or [BlueMap](https://modrinth.com/plugin/bluemap) |
 
 **Discontinued:** [LiveExposure](https://github.com/EZvac-Plugin/LiveExposure),
 a body temperature for survival players, is now part of EZclimates. Its last
