@@ -4,13 +4,15 @@
 source, for Paper and Purpur servers on Minecraft 26.1 to 26.3 (and still
 1.21.x until BETA 2.x).
 
-> **[BETA 1.0](https://github.com/EZvac-Plugin/EZvac/releases/tag/BETA-1.0) is
-> out,** the first stable BETA: everything from ten pilots, tested together
-> and hardened. Weather stations, refrigeration, screens with buttons, houses
-> that keep running while nobody is near, a first-start setup and a guided
-> tutorial. Coming from ALPHA 3.2? Swap the jar; the
-> [changelog](https://github.com/EZvac-Plugin/EZvac/blob/main/CHANGELOG.md#beta-10)
-> says what changes.
+> **[BETA 1.1](https://github.com/EZvac-Plugin/EZvac/releases/tag/BETA-1.1) is
+> out: EZvac can be translated.** Everything it says to players comes from a
+> language file, with English unchanged; set `language` in `config.yml`.
+> **Translators are welcome:** see
+> [Translations](https://ezvac-plugin.github.io/EZvac/translating/), or say
+> hi on our [Discord](https://discord.gg/tCedQgFFDU). Coming from BETA 1.0?
+> Swap the jar; the
+> [changelog](https://github.com/EZvac-Plugin/EZvac/blob/main/CHANGELOG.md#beta-11)
+> has the details.
 
 ## EZvac
 
