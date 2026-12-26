@@ -1,141 +1,129 @@
-# EZvac
+<div align="center">
 
-**Realistic heating, cooling and indoor climate for Minecraft.** Free and open
-source, for Paper and Purpur servers on Minecraft 26.1 to 26.3 (and still
-1.21.x until BETA 2.x).
+<a href="https://ezvac-plugin.github.io/EZvac/"><img width="1080" alt="EZvac: the logo opens to show a room warming up, a heated pool, the four seasons, a seven-day forecast, air being cleaned and the addons" src="https://github.com/EZvac-Plugin/EZvac/raw/main/docs/assets/ezvac-animated.svg"></a>
 
-> **[BETA 1.1](https://github.com/EZvac-Plugin/EZvac/releases/tag/BETA-1.1) is
-> out: EZvac can be translated.** Everything it says to players comes from a
-> language file, with English unchanged; set `language` in `config.yml`.
-> **Translators are welcome:** see
-> [Translations](https://ezvac-plugin.github.io/EZvac/translating/), or say
-> hi on our [Discord](https://discord.gg/tCedQgFFDU). Coming from BETA 1.0?
-> Swap the jar; the
-> [changelog](https://github.com/EZvac-Plugin/EZvac/blob/main/CHANGELOG.md#beta-11)
-> has the details.
+**Real heating, cooling and indoor climate for Minecraft servers.**<br>
+Free and open source, for Paper and Purpur. No client mod needed.
 
-## EZvac
+[![Release](https://img.shields.io/github/v/release/EZvac-Plugin/EZvac?include_prereleases&label=release&color=1667b7&logo=github&style=for-the-badge&labelColor=1f2328)](https://github.com/EZvac-Plugin/EZvac/releases)
+[![Minecraft](https://img.shields.io/badge/Minecraft-26.1%E2%80%9326.3-1667b7?style=for-the-badge&labelColor=1f2328&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9IiM4YTVhM2IiLz48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iNSIgZmlsbD0iIzZhYWEzYSIvPjxyZWN0IHg9IjIiIHk9IjUiIHdpZHRoPSIyIiBoZWlnaHQ9IjIiIGZpbGw9IiM2YWFhM2EiLz48cmVjdCB4PSI3IiB5PSI1IiB3aWR0aD0iMiIgaGVpZ2h0PSIzIiBmaWxsPSIjNmFhYTNhIi8+PHJlY3QgeD0iMTIiIHk9IjUiIHdpZHRoPSIyIiBoZWlnaHQ9IjIiIGZpbGw9IiM2YWFhM2EiLz48cmVjdCB4PSI0IiB5PSIxMCIgd2lkdGg9IjIiIGhlaWdodD0iMiIgZmlsbD0iIzZiNDMyOSIvPjxyZWN0IHg9IjEwIiB5PSIxMiIgd2lkdGg9IjIiIGhlaWdodD0iMiIgZmlsbD0iIzZiNDMyOSIvPjxyZWN0IHg9IjEyIiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYTc3NzRmIi8+PHJlY3QgeD0iMiIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNhNzc3NGYiLz48L3N2Zz4=)](https://github.com/EZvac-Plugin/EZvac#minecraft-versions)
+[![Modrinth](https://img.shields.io/modrinth/dt/ezvac-plugin?label=downloads&logo=modrinth&color=1667b7&style=for-the-badge&labelColor=1f2328)](https://modrinth.com/plugin/ezvac-plugin)
 
-EZvac lets players build working HVAC systems out of ordinary blocks:
-thermostats (on a screen, or a mini one on a wall button), heat pumps, air
-conditioners, furnaces, boilers and pool heat pumps, with vents that carry air
-through real airflow, and dehumidifiers, humidifiers and air purifiers, and
-fridges and freezers that keep barrels cold and warm the room they stand in. One
-link tool connects each thermostat to its equipment, vents and signs. Rooms
-warm up and cool down over time, and every system works against a living
-outdoor climate:
-- every biome has its own climate, with smooth transitions between biomes;
-- seasons following Minecraft's own days, rain or snow by the air, weather,
-  humidity, and wind from the climate's prevailing direction that differs
-  from region to region;
-- the air itself: smoke (drifting downwind from fires in the open), dust and
-  pollen, scored as the US EPA Air Quality Index;
-- the sun, which feels warmer than the shade;
-- colder air high on mountains, and steady air deep underground.
+[![Website](https://img.shields.io/badge/Website-f7901e?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNOCAxYTcgNyAwIDEgMCAwIDE0QTcgNyAwIDAgMCA4IDF6bS0uOCAxLjZDNi40IDMuNyA1LjkgNS4zIDUuOCA3LjJIMy4xYTUgNSAwIDAgMSA0LjEtNC42em0xLjYgMGE1IDUgMCAwIDEgNC4xIDQuNmgtMi43Yy0uMS0xLjktLjYtMy41LTEuNC00LjZ6TTcuMiA3LjJINy4zYy4xLTEuNi41LTMgLjctMy42LjIuNi42IDIgLjcgMy42ek0zLjEgOC44aDIuN2MuMSAxLjkuNiAzLjUgMS40IDQuNmE1IDUgMCAwIDEtNC4xLTQuNnptNC4yIDBoMS40Yy0uMSAxLjYtLjUgMy0uNyAzLjYtLjItLjYtLjYtMi0uNy0zLjZ6bTMuNiAwaDIuN2E1IDUgMCAwIDEtNC4xIDQuNmMuOC0xLjEgMS4zLTIuNyAxLjQtNC42eiIvPjwvc3ZnPg==)](https://ezvac-plugin.github.io/EZvac/)
+[![Download](https://img.shields.io/badge/Download-f7901e?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTcgMWgydjdsMi41LTIuNSAxLjQgMS40TDggMTEuOCAzLjEgNi45bDEuNC0xLjRMNyA4eiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yIDEyaDJ2MS41aDhWMTJoMnYzLjVIMnoiLz48L3N2Zz4=)](https://modrinth.com/plugin/ezvac-plugin)
+[![Getting started](https://img.shields.io/badge/Getting%20started-f7901e?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTQgMmwxMCA2LTEwIDZ6Ii8+PC9zdmc+)](https://ezvac-plugin.github.io/EZvac/getting-started/)
+[![Discord](https://img.shields.io/badge/Discord-f7901e?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/tCedQgFFDU)
 
-Bigger buildings need more equipment, as real ones do: open doors and holes
-leak, and neighbouring systems even out. Weather stations forecast the week
-ahead.
+</div>
 
-Lit screens on every device, with buttons where a choice belongs on the wall,
-control menus, a quick settings menu for server
-owners (with a menu that switches official addons), an on-screen HUD and
-PlaceholderAPI placeholders show what's going on. Built-in EZdebug shows the
-system you're linking as EZvac sees it, down to where its room leaks.
+## What EZvac does
 
-- **[Website](https://ezvac-plugin.github.io/EZvac/)**: the latest downloads, and the docs with search
-- **[Modrinth](https://modrinth.com/plugin/ezvac-plugin)**: every release, ready to download
-- **[GitHub](https://github.com/EZvac-Plugin/EZvac)**: the source, and the [releases](https://github.com/EZvac-Plugin/EZvac/releases) with full notes
-- **[Documentation](https://ezvac-plugin.github.io/EZvac/getting-started/)**: start with *Getting started*
+Players build working HVAC systems out of ordinary blocks, and every system
+works against a climate that never stands still. The
+[website](https://ezvac-plugin.github.io/EZvac/) has a small house to try it on.
 
-<p align="center">
-  <a href="https://bstats.org/plugin/bukkit/EZvac/35377"><img src="https://bstats.org/signatures/bukkit/EZvac.svg" alt="Servers and players running EZvac, on bStats" width="640"></a>
-  <br>
-  <sub>Servers and players running EZvac, from anonymous <a href="https://bstats.org/plugin/bukkit/EZvac/35377">bStats</a> statistics (BETA 1.0 and newer; servers can opt out in quick settings).</sub>
-</p>
+- **Heating and cooling:** thermostats, heat pumps, air conditioners and
+  furnaces for rooms, boilers and pool heat pumps for water. Bigger buildings
+  need more equipment, and open doors and holes leak.
+- **A living climate:** every biome has its own, with seasons, wind, humidity,
+  sun and shade, and colder air up in the mountains.
+- **Air you can breathe:** smoke, dust and pollen, scored as the real Air
+  Quality Index, with purifiers, humidifiers and dehumidifiers to deal with them.
+- **Refrigeration:** fridges and freezers that keep barrels cold and warm the
+  room they stand in.
+- **Forecasts:** weather stations that see the next seven days.
+- **Screens and menus:** a lit screen on every device, control menus, a HUD and
+  PlaceholderAPI placeholders.
+
+New to it? [Getting started](https://ezvac-plugin.github.io/EZvac/getting-started/)
+builds your first system step by step. Already running it? The
+[changelog](https://github.com/EZvac-Plugin/EZvac/blob/main/CHANGELOG.md) says
+what's new, and every earlier save still loads.
 
 ## Official addons
 
-Made alongside EZvac, built only on its public API. Each is its own plugin:
-drop it into `plugins/` next to EZvac. From BETA 1.0 Pilot 4, EZvac's
-`/hvac addons` menu lists them, switches them on and off, and says when one
-has an update.
+Each is its own plugin, built only on EZvac's public API: drop it into
+`plugins/` next to EZvac. `/hvac addons` lists them in the game, switches them
+on and off, and says when one has an update.
 
-| Addon | What it does | Needs |
+| Addon | What it adds | Needs |
 | --- | --- | --- |
-| [**EZclimates**](https://github.com/EZvac-Plugin/EZclimates) | Seasons you can see and feel: rain and snow where EZvac's air says, leaves that turn through the year, snow that settles and melts, frozen lakes, crops that grow by the air (a heated greenhouse grows through winter), flowers and leaf litter by the season, planned weather with snowstorms, heat waves and cold snaps, body temperature: rain soaks you, fires warm you, food helps and the cold makes you hungry; and food that spoils, kept longer in EZvac's fridges and freezers. [Download 0.3.2](https://github.com/EZvac-Plugin/EZclimates/releases/tag/0.3.2) | EZvac [BETA 1.0 Pilot 4](https://github.com/EZvac-Plugin/EZvac/releases/tag/BETA-1.0-P4) or newer, Minecraft 26.1 or newer, and [packetevents](https://github.com/retrooper/packetevents) |
-| [**EZdebug+**](https://github.com/EZvac-Plugin/EZdebugPlus) | Adds to EZvac's built-in EZdebug: a Debug Potion that shows every system at once, seen only by whoever drank it. Signs light up in coloured frames, equipment glows through walls, working vents puff colour, every room's edge is dotted in and its leaks glow red, weather stations' areas are outlined, and dotted lines join devices to what they're linked to. [Download 0.4.0](https://github.com/EZvac-Plugin/EZdebugPlus/releases/tag/0.4.0) | EZvac ALPHA 2.2 or newer (BETA 1.0 Pilot 5 for rooms and leaks) |
-| [**MapPeek**](https://github.com/EZvac-Plugin/MapPeek) | EZvac on your web map, on squaremap or BlueMap: weather stations with their coverage, wind arrows and forecasts; the wind and air quality across the explored map, the time and season, and optionally the wind in motion. A `/mappeek` menu sets it up. [Download 0.3.1](https://github.com/EZvac-Plugin/MapPeek/releases/tag/0.3.1) | EZvac [BETA 1.0 Pilot 3](https://github.com/EZvac-Plugin/EZvac/releases/tag/BETA-1.0-P3) or newer, and [squaremap](https://modrinth.com/plugin/squaremap) or [BlueMap](https://modrinth.com/plugin/bluemap) |
-| **VacInspire** *(in progress)* | Build EZvac systems in survival, without op: craft the parts, research the books at a desk and keep them in your vault (take one out and you slowly forget it), and earn Basic, Pro and Master link tools for bigger systems. Your machines are yours, and you choose who may control them. Not released yet. | EZvac BETA 1.2 or newer (not out yet), Minecraft 26.1 or newer |
+| [**EZclimates**](https://github.com/EZvac-Plugin/EZclimates)<br>[Download](https://github.com/EZvac-Plugin/EZclimates/releases/latest) | Seasons you can see and feel: snow that settles and melts, lakes that freeze, leaves that turn, crops that grow by the air and planned weather. Body temperature and food that spoils are there to switch on. | EZvac BETA 1.0 or newer, Minecraft 26.1 or newer, and [packetevents](https://github.com/retrooper/packetevents) |
+| [**EZdebug+**](https://github.com/EZvac-Plugin/EZdebugPlus)<br>[Download](https://github.com/EZvac-Plugin/EZdebugPlus/releases/latest) | A Debug Potion that shows every system around you at once: equipment glows through walls, vents puff colour, leaks glow red and dotted lines join what's linked. Only whoever drank it sees it. | EZvac BETA 1.0 or newer |
+| [**MapPeek**](https://github.com/EZvac-Plugin/MapPeek)<br>[Download](https://github.com/EZvac-Plugin/MapPeek/releases/latest) | EZvac on your web map: weather stations and their forecasts, wind, air quality and the season. | EZvac BETA 1.0 or newer, and [squaremap](https://modrinth.com/plugin/squaremap) or [BlueMap](https://modrinth.com/plugin/bluemap) |
 
-**Discontinued:** [LiveExposure](https://github.com/EZvac-Plugin/LiveExposure),
-a body temperature for survival players, is now part of EZclimates. Its last
-release, [0.2.1](https://github.com/EZvac-Plugin/LiveExposure/releases/tag/0.2.1),
-keeps working on Minecraft 1.21.x servers.
+[LiveExposure](https://github.com/EZvac-Plugin/LiveExposure) is now part of
+EZclimates. Its last release keeps working on Minecraft 1.21.x servers.
 
 ## Third-party addons
 
 Made and supported by their own authors, not by EZvac.
 
-| Addon | What it does | Needs |
+| Addon | What it adds | Needs |
 | --- | --- | --- |
-| [**EZStats**](https://github.com/colebolebole/EZStats) | A web dashboard for your devices: claim them in game, group them into homes, and see and control them from a browser, with a Nest-style thermostat dial and a Weather tab. [Download 0.6.1](https://github.com/colebolebole/EZStats/releases/tag/v0.6.1) | EZvac BETA 1.0 Pilot 3 or newer (Pilot 7 to control devices), Paper 1.21.x or 26.1 to 26.3 |
+| [**EZStats**](https://github.com/colebolebole/EZStats), by Cole<br>[Download](https://github.com/colebolebole/EZStats/releases/latest) | A web dashboard: players claim their devices in game, group them into homes, and see and control them from a browser, with a Nest-style thermostat dial and a Weather tab. | EZvac BETA 1.0 or newer |
 
-**Built an addon?** Open an issue on
-[EZvac](https://github.com/EZvac-Plugin/EZvac/issues) with a link to it, and
-it can be listed here.
+**Built an addon?** Open an [issue](https://github.com/EZvac-Plugin/EZvac/issues)
+with a link to it, and it can be listed here.
 
-### Build your own
+## Join in
 
-EZvac has a public API for addons. Addons are ordinary Paper plugins, so
-anything from a scoreboard to a web map to a survival mechanic can use
-EZvac's climate.
-- **What it offers:**
-  - climate readings for any spot or player, with air quality and wind;
-  - every device and where it is: thermostats, equipment, vents, sensors and more;
-  - each system's size, profile and what needs attention;
-  - weather stations and their seven-day forecasts;
-  - the season calendar and the server's settings;
-  - events, such as a system switching mode or a device being added;
-  - sections of your own on EZvac's HUD;
-  - a weather plan stations forecast from, and a switch in the Addons menu.
-- **How to get it:** through [JitPack](https://jitpack.io/#EZvac-Plugin/EZvac).
-
-Start with the [API guide](https://github.com/EZvac-Plugin/EZvac/blob/main/docs/api.md). The official addons are complete, open-source examples.
+- **Make an addon.** Addons are ordinary Paper plugins on a public API: climate
+  and air readings, every device and system, forecasts, events, and HUD
+  sections of your own. Start with the
+  [API guide](https://ezvac-plugin.github.io/EZvac/api/); the official addons
+  are complete, open-source examples.
+- **Translate EZvac** on [Weblate](https://hosted.weblate.org/engage/ezvac/),
+  in your browser, no files or code needed.
+- **Report a bug or share an idea** in
+  [EZvac's issues](https://github.com/EZvac-Plugin/EZvac/issues), or in the
+  official addon's own repository.
+- **Work on the code:** [CONTRIBUTING](https://github.com/EZvac-Plugin/EZvac/blob/main/CONTRIBUTING.md)
+  explains how to build and test it.
+- **Say hi** on [Discord](https://discord.gg/tCedQgFFDU).
 
 ## Questions
 
-**Why doesn't EZvac's addon store list third-party addons?**
-The store in `/hvac addons` only ever lists official addons, and always
-will. EZvac can't verify a third-party addon's code, security or who really
-made it, and a link from inside EZvac would look like an endorsement.
-Third-party addons that use EZvac's public API can still be listed in the
-*Third-party addons* section on this page, which links to their own pages.
+<details>
+<summary><b>Which Minecraft versions are supported?</b></summary><br>
 
-**Does EZvac download or install addons?**
-No. The store only gives a link to each addon's GitHub page. You download
-and install it yourself.
-
-**Which Minecraft versions are supported?**
 EZvac BETA 1.x runs on Paper and Purpur 26.1 to 26.3, and still on 1.21.x
-until BETA 2.0. Some addons need 26.1 or newer (EZclimates does); each
-addon's page says what it needs.
+until BETA 2.x. Some addons need 26.1 or newer (EZclimates does); each addon's
+page says what it needs.
 
-**Where do I report a bug or suggest something?**
-In [EZvac's issues](https://github.com/EZvac-Plugin/EZvac/issues), or the
-official addon's own repository for an official addon.
+</details>
 
-**Where do I get help with a third-party addon?**
-From that addon, through its own page or issues: EZvac can't support addons
-it doesn't make. If you're **developing** an addon and something in EZvac's
-API doesn't work as documented, or you need something it doesn't offer yet,
-that belongs in [EZvac's issues](https://github.com/EZvac-Plugin/EZvac/issues):
-help for addon developers is welcome there.
+<details>
+<summary><b>Why doesn't <code>/hvac addons</code> list third-party addons?</b></summary><br>
 
-## Contributing
+It only ever lists official addons, and always will. EZvac can't verify a
+third-party addon's code, security or who really made it, and a link from
+inside EZvac would look like an endorsement. They can be listed on this page
+instead, which links to their own pages.
 
-Bug reports, ideas and pull requests are welcome. See
-[CONTRIBUTING](https://github.com/EZvac-Plugin/EZvac/blob/main/CONTRIBUTING.md)
-to build and test EZvac locally.
+</details>
 
-EZvac and its official addons are released under the MIT License.
+<details>
+<summary><b>Does EZvac download or install addons?</b></summary><br>
+
+No. The menu only gives a link to each addon's GitHub page. You download and
+install it yourself.
+
+</details>
+
+<details>
+<summary><b>Where do I get help with a third-party addon?</b></summary><br>
+
+From its author, through its own page or issues: EZvac can't support addons it
+doesn't make. If you're developing one and EZvac's API doesn't work as
+documented, or lacks something you need,
+[EZvac's issues](https://github.com/EZvac-Plugin/EZvac/issues) are the right place.
+
+</details>
+
+<br>
+
+<p align="center">
+  <a href="https://bstats.org/plugin/bukkit/EZvac/35377"><img src="https://bstats.org/signatures/bukkit/EZvac.svg" alt="Servers and players running EZvac, on bStats" width="640"></a><br>
+  <sub>From anonymous <a href="https://bstats.org/plugin/bukkit/EZvac/35377">bStats</a> statistics; servers can opt out in quick settings.<br>EZvac and its official addons are released under the MIT License.</sub>
+</p>
